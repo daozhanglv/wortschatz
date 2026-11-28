@@ -33,7 +33,7 @@ This file tracks the plan. Each step is small (about 30–60 minutes) and ends w
 - [x] **0.10a** Refactor `DeepSeekClient` to use typed request/response DTOs and externalized config (`model`, `baseUrl`).
   Pass a sentence from either prompt-tuning text, ask for a word worth learning, and return the assistant's reply text.
   Try a second sentence without editing the client.
-- [ ] **0.10b** Design a JSON format for candidate words, including a canonical deduplication rule (how nouns, articles,
+- [x] **0.10b** Design a JSON format for candidate words, including a canonical deduplication rule (how nouns, articles,
   gender, part of speech, and multiword expressions are normalized). Use fixed JSON samples to test that Java parses
   valid candidates into DTOs and reports an error for malformed replies. These tests run without an API key.
 - [ ] **0.10c** Write an extraction prompt requesting that JSON format (using JSON mode) and verbatim original sentences
