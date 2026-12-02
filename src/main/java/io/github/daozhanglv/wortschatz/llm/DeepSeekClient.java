@@ -23,17 +23,36 @@ public class DeepSeekClient {
         if (userPrompt == null || userPrompt.isBlank()) {
             throw new IllegalArgumentException("userPrompt must not be blank");
         }
+
+        ChatCompletionRequest request = new ChatCompletionRequest(
+                properties.model(),
+                List.of(new ChatMessage("user", userPrompt))
+        );
+
+        return send(request);
+    }
+
+    public String chatJson(String systemPrompt, String userPrompt) {
+        if (systemPrompt == null || systemPrompt.isBlank() || userPrompt == null || userPrompt.isBlank()) {
+            throw new IllegalArgumentException("systemPrompt and userPrompt must not be blank");
+        }
+        ChatCompletionRequest request = new ChatCompletionRequest(
+                properties.model(),
+                List.of(
+                        new ChatMessage("system", systemPrompt),
+                        new ChatMessage("user", userPrompt)),
+                new ChatCompletionRequest.ResponseFormat("json_object")
+        );
+        return send(request);
+    }
+
+    private String send(ChatCompletionRequest request) {
         String apiKey = properties.apiKey();
 
 
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("DEEPSEEK_API_KEY is missing");
         }
-
-        ChatCompletionRequest request = new ChatCompletionRequest(
-                properties.model(),
-                List.of(new ChatMessage("user", userPrompt))
-        );
 
         ChatCompletionResponse response = restClient.post()
                 .uri("chat/completions")
@@ -55,4 +74,5 @@ public class DeepSeekClient {
 
         return message.content();
     }
+
 }

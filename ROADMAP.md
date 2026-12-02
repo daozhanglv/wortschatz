@@ -30,13 +30,14 @@ This file tracks the plan. Each step is small (about 30–60 minutes) and ends w
   Reserve one text for the final evaluation in 0.13 and use the others to tune the prompt.
 - [x] **0.9** LLM client: call the DeepSeek API (OpenAI-compatible) with Spring's `RestClient`; API key from an
   environment variable
-- [x] **0.10a** Refactor `DeepSeekClient` to use typed request/response DTOs and externalized config (`model`, `baseUrl`).
+- [x] **0.10a** Refactor `DeepSeekClient` to use typed request/response DTOs and externalized config (`model`,
+  `baseUrl`).
   Pass a sentence from either prompt-tuning text, ask for a word worth learning, and return the assistant's reply text.
   Try a second sentence without editing the client.
 - [x] **0.10b** Design a JSON format for candidate words, including a canonical deduplication rule (how nouns, articles,
   gender, part of speech, and multiword expressions are normalized). Use fixed JSON samples to test that Java parses
   valid candidates into DTOs and reports an error for malformed replies. These tests run without an API key.
-- [ ] **0.10c** Write an extraction prompt requesting that JSON format (using JSON mode) and verbatim original sentences
+- [x] **0.10c** Write an extraction prompt requesting that JSON format (using JSON mode) and verbatim original sentences
   from the text, with a sensible input length limit. Run it on one prompt-tuning article, parse the reply, and compare
   it with my annotations.
 - [ ] **0.11a** Let the learner choose “Learn” or “Already known” for a candidate and save the choice, plus basic word
@@ -53,13 +54,15 @@ This file tracks the plan. Each step is small (about 30–60 minutes) and ends w
 - [ ] **0.12** Make LLM calls robust: configurable timeouts, retry with backoff on transient failures, and structured
   logging of latency and token usage for every call.
 - [ ] **0.13** Run an automated evaluation against the annotations, including the reserved text after prompt tuning.
-  Report target-word recall, known-word false positives, and extra words for manual review. Record the results in the README.
+  Report target-word recall, known-word false positives, and extra words for manual review. Record the results in the
+  README.
 
 ### Review
 
 - [ ] **0.14** Review state per word (ease factor, interval, due date); implement SM-2 with an explicit mapping from
   `again / hard / good / easy` and clear `LocalDate` day-boundary rules, covered by unit tests.
-- [ ] **0.15** Review API: query PostgreSQL by due date for today's words, submit an answer (`again / hard / good / easy`),
+- [ ] **0.15** Review API: query PostgreSQL by due date for today's words, submit an answer
+  (`again / hard / good / easy`),
   and update review state transactionally with integration tests.
 - [ ] **0.16a** Minimal web UI setup (lightweight stack so backend stays the focus) and word list view (inspect, edit,
   toggle Learn/Known, delete).
